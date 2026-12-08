@@ -26,6 +26,8 @@
   .tile:hover .cap{opacity:1}
   .tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:12px;color:#777}
   .empty{text-align:center;color:#aaa;font-size:13px;padding:60px 0}
+  .feature{max-width:900px;margin:0 auto}
+  .feature iframe,.feature video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -35,6 +37,7 @@
   <nav>
     <button data-tab="musik" class="on">Musik</button>
     <button data-tab="video">Video</button>
+    <button data-tab="bazed">bazed</button>
   </nav>
   <div class="sub" id="videoSub" hidden>
     <button data-sub="youtube" class="on">YouTube</button>
@@ -45,6 +48,7 @@
   <section id="musik"><div class="grid"></div></section>
   <section id="youtube" hidden><div class="grid wide"></div></section>
   <section id="instagram" hidden><div class="grid ig"></div></section>
+  <section id="bazed" hidden><div class="feature"></div></section>
 </main>
 <script>
 // Inhalte stehen in data.json
@@ -79,12 +83,22 @@ async function render(id,items){
   });
 }
 
+function renderFeature(v){
+  const box=document.querySelector('#bazed .feature');
+  if(!v||!v.url){box.innerHTML='<div class="empty">kommt bald</div>';return}
+  const id=ytId(v.url);
+  box.innerHTML=id
+    ?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+esc(v.title)+'"></iframe>'
+    :'<video src="'+esc(v.url)+'" controls playsinline preload="metadata"></video>';
+}
+
 function show(tab,sub){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   document.getElementById('videoSub').hidden=tab!=='video';
   sub=sub||document.querySelector('.sub button.on').dataset.sub;
   document.querySelectorAll('.sub button').forEach(b=>b.classList.toggle('on',b.dataset.sub===sub));
   document.getElementById('musik').hidden=tab!=='musik';
+  document.getElementById('bazed').hidden=tab!=='bazed';
   document.getElementById('youtube').hidden=!(tab==='video'&&sub==='youtube');
   document.getElementById('instagram').hidden=!(tab==='video'&&sub==='instagram');
   history.replaceState(null,'','#'+(tab==='video'?sub:tab));
@@ -92,10 +106,10 @@ function show(tab,sub){
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 document.querySelectorAll('.sub button').forEach(b=>b.onclick=()=>show('video',b.dataset.sub));
 const h=location.hash.slice(1);
-if(h==='youtube'||h==='instagram')show('video',h);else if(h==='video')show('video');
+if(h==='youtube'||h==='instagram')show('video',h);else if(h==='video')show('video');else if(h==='bazed')show('bazed');
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  render('musik',d.musik);render('youtube',d.youtube);render('instagram',d.instagram);
+  render('musik',d.musik);render('youtube',d.youtube);render('instagram',d.instagram);renderFeature(d.bazed);
 }).catch(()=>{});
 </script>
 </body>
