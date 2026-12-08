@@ -73,9 +73,9 @@ async function render(id,items){
     const src=it.cover||await autoCover(it.url||'');
     if(!src)return;
     const a=grid.querySelector('[data-i="'+i+'"]');
-    const img=new Image();img.alt=it.title||'';img.loading='lazy';
-    img.onload=()=>{a.querySelector('.ph').remove();a.prepend(img)};
-    img.src=src;
+    const img=document.createElement('img');img.alt=it.title||'';img.loading='lazy';img.style.opacity='0';
+    img.onload=()=>{img.style.opacity='1';const ph=a.querySelector('.ph');if(ph)ph.remove()};
+    img.src=src;a.prepend(img);
   });
 }
 
