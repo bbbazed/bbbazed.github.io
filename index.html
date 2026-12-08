@@ -1,1 +1,102 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bbbazed</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,Helvetica,sans-serif;background:#fff;color:#111}</style></head><body><p>Portfolio – coming soon</p></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bbbazed</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;background:#fff;color:#111}
+  header{position:sticky;top:0;background:#fff;z-index:2;padding:20px 16px 0;text-align:center}
+  h1{margin:0 0 16px;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:lowercase}
+  nav{display:flex;justify-content:center;gap:28px;border-bottom:1px solid #eee}
+  nav button,.sub button{background:none;border:0;padding:10px 0;font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#999;cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px}
+  nav button.on,.sub button.on{color:#111;border-bottom-color:#111}
+  .sub{display:flex;justify-content:center;gap:22px;padding:6px 0 0}
+  .sub button{font-size:11px}
+  main{max-width:960px;margin:0 auto;padding:16px 3px 40px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .grid.wide{grid-template-columns:repeat(2,1fr)}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.grid.wide{grid-template-columns:repeat(3,1fr)}}
+  .tile{position:relative;display:block;aspect-ratio:1/1;background:#f2f2f2;overflow:hidden;color:inherit;text-decoration:none}
+  .wide .tile{aspect-ratio:16/9}
+  .ig .tile{aspect-ratio:4/5}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+  .tile .cap{position:absolute;inset:auto 0 0 0;padding:8px;font-size:11px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .2s}
+  .tile:hover .cap{opacity:1}
+  .tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:12px;color:#777}
+  .empty{text-align:center;color:#aaa;font-size:13px;padding:60px 0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>bbbazed</h1>
+  <nav>
+    <button data-tab="musik" class="on">Musik</button>
+    <button data-tab="video">Video</button>
+  </nav>
+  <div class="sub" id="videoSub" hidden>
+    <button data-sub="youtube" class="on">YouTube</button>
+    <button data-sub="instagram">Instagram</button>
+  </div>
+</header>
+<main>
+  <section id="musik"><div class="grid"></div></section>
+  <section id="youtube" hidden><div class="grid wide"></div></section>
+  <section id="instagram" hidden><div class="grid ig"></div></section>
+</main>
+<script>
+// Inhalte stehen in data.json
+function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+async function autoCover(url){
+  const id=ytId(url);
+  if(id) return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+  if(/open\.spotify\.com/.test(url)){
+    try{const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url));if(r.ok)return (await r.json()).thumbnail_url}catch(e){}
+  }
+  return null;
+}
+
+async function render(id,items){
+  const grid=document.querySelector('#'+id+' .grid');
+  if(!items||!items.length){grid.outerHTML='<div class="empty">kommt bald</div>';return}
+  grid.innerHTML=items.map((it,i)=>{
+    const label=[it.title,it.artist].filter(Boolean).join(' – ');
+    return '<a class="tile" href="'+esc(it.url)+'" target="_blank" rel="noopener" data-i="'+i+'">'+
+      '<span class="ph">'+esc(label)+'</span>'+
+      (label?'<span class="cap">'+esc(label)+'</span>':'')+'</a>';
+  }).join('');
+  items.forEach(async(it,i)=>{
+    const src=it.cover||await autoCover(it.url||'');
+    if(!src)return;
+    const a=grid.querySelector('[data-i="'+i+'"]');
+    const img=new Image();img.alt=it.title||'';img.loading='lazy';
+    img.onload=()=>{a.querySelector('.ph').remove();a.prepend(img)};
+    img.src=src;
+  });
+}
+
+function show(tab,sub){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  document.getElementById('videoSub').hidden=tab!=='video';
+  sub=sub||document.querySelector('.sub button.on').dataset.sub;
+  document.querySelectorAll('.sub button').forEach(b=>b.classList.toggle('on',b.dataset.sub===sub));
+  document.getElementById('musik').hidden=tab!=='musik';
+  document.getElementById('youtube').hidden=!(tab==='video'&&sub==='youtube');
+  document.getElementById('instagram').hidden=!(tab==='video'&&sub==='instagram');
+  history.replaceState(null,'','#'+(tab==='video'?sub:tab));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.querySelectorAll('.sub button').forEach(b=>b.onclick=()=>show('video',b.dataset.sub));
+const h=location.hash.slice(1);
+if(h==='youtube'||h==='instagram')show('video',h);else if(h==='video')show('video');
+
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  render('musik',d.musik);render('youtube',d.youtube);render('instagram',d.instagram);
+}).catch(()=>{});
+</script>
+</body>
+</html>
