@@ -1,5 +1,61 @@
 {
-  "musik": [],
+  "musik": [
+    {
+      "title": "Fang mich doch",
+      "url": "https://open.spotify.com/track/2tRnGN7OZUe46vNlu9p5Xg",
+      "cover": "https://i.scdn.co/image/ab67616d0000b27305f2ae952de33dd5d624d0be"
+    },
+    {
+      "title": "wasserfarben",
+      "url": "https://open.spotify.com/track/1VlhIy2S6cqPXMIlTxkkXb",
+      "cover": "https://i.scdn.co/image/ab67616d0000b273a6a80eaf7bb5c2371ac32e30"
+    },
+    {
+      "title": "rosa",
+      "url": "https://open.spotify.com/track/4Eu1xx7qMRIXtpdbksqKn5",
+      "cover": "https://i.scdn.co/image/ab67616d0000b273b1ac01aefc334d2c3ea89489"
+    },
+    {
+      "title": "Marilyn",
+      "url": "https://open.spotify.com/track/6mf4W08c67kOASyrTOhY4j",
+      "cover": "https://i.scdn.co/image/ab67616d0000b2737e383e91092cf0dd5987b11a"
+    },
+    {
+      "title": "kreide",
+      "url": "https://open.spotify.com/track/0N4l4XozxgPVB8WKSQUL4X",
+      "cover": "https://i.scdn.co/image/ab67616d0000b2736e54f702ba9ed0c30e33cf91"
+    },
+    {
+      "title": "spieglein",
+      "url": "https://open.spotify.com/track/07NhhkTJgIFS0ZrC847dEb",
+      "cover": "https://i.scdn.co/image/ab67616d0000b273b1ac01aefc334d2c3ea89489"
+    },
+    {
+      "title": "was ich dir noch sagen wollte",
+      "url": "https://open.spotify.com/track/0maT2zjV2RTPsZRqkkuOfl",
+      "cover": "https://i.scdn.co/image/ab67616d0000b273fe60e46c0d3a669852b38bfc"
+    },
+    {
+      "title": "flieder",
+      "url": "https://open.spotify.com/track/06egjTDisgwxR70hVgN61m",
+      "cover": "https://i.scdn.co/image/ab67616d0000b27368d2b1bf23728abab0ac65c0"
+    },
+    {
+      "title": "donner & blitz",
+      "url": "https://open.spotify.com/track/1fi6SafHgMsEonq6bZfMet",
+      "cover": "https://i.scdn.co/image/ab67616d0000b2735ee9f767a65721be95f388b8"
+    },
+    {
+      "title": "Supa",
+      "url": "https://open.spotify.com/track/35mm5rHHrmL21rVlbMhLwT",
+      "cover": "https://i.scdn.co/image/ab67616d0000b27395f9ad9f5797fdce386d96b2"
+    },
+    {
+      "title": "Bouquet",
+      "url": "https://open.spotify.com/track/6sRtzRHHGM3rco3MqfiyOY",
+      "cover": "https://i.scdn.co/image/ab67616d0000b273d9c3bda5ced92c7017bff18c"
+    }
+  ],
   "youtube": [],
   "instagram": []
 }
